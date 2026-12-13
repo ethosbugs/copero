@@ -1,0 +1,211 @@
+Nombres de archivo de los escudos. La extensión puede ser svg, png o webp.
+Ejemplo: escudos/real-madrid.svg
+
+== La Liga ==
+real-madrid.svg   <-   Real Madrid
+barcelona.svg   <-   Barcelona
+atletico-de-madrid.svg   <-   Atlético de Madrid
+athletic-club.svg   <-   Athletic Club
+villarreal.svg   <-   Villarreal
+real-betis.svg   <-   Real Betis
+real-sociedad.svg   <-   Real Sociedad
+sevilla.svg   <-   Sevilla
+valencia.svg   <-   Valencia
+celta.svg   <-   Celta
+osasuna.svg   <-   Osasuna
+girona.svg   <-   Girona
+getafe.svg   <-   Getafe
+rayo-vallecano.svg   <-   Rayo Vallecano
+mallorca.svg   <-   Mallorca
+alaves.svg   <-   Alavés
+espanyol.svg   <-   Espanyol
+elche.svg   <-   Elche
+levante.svg   <-   Levante
+real-oviedo.svg   <-   Real Oviedo
+
+== Hypermotion ==
+deportivo.svg   <-   Deportivo
+granada.svg   <-   Granada
+las-palmas.svg   <-   Las Palmas
+racing-de-santander.svg   <-   Racing de Santander
+malaga.svg   <-   Málaga
+leganes.svg   <-   Leganés
+real-valladolid.svg   <-   Real Valladolid
+almeria.svg   <-   Almería
+cadiz.svg   <-   Cádiz
+sporting-de-gijon.svg   <-   Sporting de Gijón
+real-zaragoza.svg   <-   Real Zaragoza
+eibar.svg   <-   Eibar
+cordoba.svg   <-   Córdoba
+castellon.svg   <-   Castellón
+huesca.svg   <-   Huesca
+burgos.svg   <-   Burgos
+albacete.svg   <-   Albacete
+andorra.svg   <-   Andorra
+mirandes.svg   <-   Mirandés
+ceuta.svg   <-   Ceuta
+cultural-leonesa.svg   <-   Cultural Leonesa
+real-sociedad-b.svg   <-   Real Sociedad B
+
+== Premier League ==
+arsenal.svg   <-   Arsenal
+manchester-city.svg   <-   Manchester City
+liverpool.svg   <-   Liverpool
+chelsea.svg   <-   Chelsea
+manchester-united.svg   <-   Manchester United
+tottenham.svg   <-   Tottenham
+newcastle.svg   <-   Newcastle
+aston-villa.svg   <-   Aston Villa
+brighton.svg   <-   Brighton
+crystal-palace.svg   <-   Crystal Palace
+west-ham.svg   <-   West Ham
+everton.svg   <-   Everton
+bournemouth.svg   <-   Bournemouth
+nottingham-forest.svg   <-   Nottingham Forest
+fulham.svg   <-   Fulham
+brentford.svg   <-   Brentford
+wolverhampton.svg   <-   Wolverhampton
+leeds.svg   <-   Leeds
+sunderland.svg   <-   Sunderland
+burnley.svg   <-   Burnley
+
+== Serie A ==
+inter.svg   <-   Inter
+napoli.svg   <-   Napoli
+juventus.svg   <-   Juventus
+milan.svg   <-   Milan
+roma.svg   <-   Roma
+atalanta.svg   <-   Atalanta
+lazio.svg   <-   Lazio
+fiorentina.svg   <-   Fiorentina
+bolonia.svg   <-   Bolonia
+torino.svg   <-   Torino
+udinese.svg   <-   Udinese
+genova.svg   <-   Génova
+como.svg   <-   Como
+cagliari.svg   <-   Cagliari
+parma.svg   <-   Parma
+verona.svg   <-   Verona
+lecce.svg   <-   Lecce
+sassuolo.svg   <-   Sassuolo
+cremonese.svg   <-   Cremonese
+pisa.svg   <-   Pisa
+
+== Bundesliga ==
+bayern-de-munich.svg   <-   Bayern de Múnich
+borussia-dortmund.svg   <-   Borussia Dortmund
+bayer-leverkusen.svg   <-   Bayer Leverkusen
+rb-leipzig.svg   <-   RB Leipzig
+eintracht.svg   <-   Eintracht
+stuttgart.svg   <-   Stuttgart
+friburgo.svg   <-   Friburgo
+hoffenheim.svg   <-   Hoffenheim
+wolfsburgo.svg   <-   Wolfsburgo
+borussia-monchengladbach.svg   <-   Borussia Mönchengladbach
+werder-bremen.svg   <-   Werder Bremen
+mainz.svg   <-   Mainz
+union-berlin.svg   <-   Unión Berlín
+augsburgo.svg   <-   Augsburgo
+colonia.svg   <-   Colonia
+hamburgo.svg   <-   Hamburgo
+st-pauli.svg   <-   St. Pauli
+heidenheim.svg   <-   Heidenheim
+
+== 2. Bundesliga ==
+hertha.svg   <-   Hertha
+schalke.svg   <-   Schalke
+fortuna-dusseldorf.svg   <-   Fortuna Düsseldorf
+hannover.svg   <-   Hannover
+nuremberg.svg   <-   Núremberg
+kaiserslautern.svg   <-   Kaiserslautern
+paderborn.svg   <-   Paderborn
+darmstadt.svg   <-   Darmstadt
+karlsruhe.svg   <-   Karlsruhe
+magdeburgo.svg   <-   Magdeburgo
+greuther-furth.svg   <-   Greuther Fürth
+holstein-kiel.svg   <-   Holstein Kiel
+elversberg.svg   <-   Elversberg
+arminia-bielefeld.svg   <-   Arminia Bielefeld
+brunswick.svg   <-   Brunswick
+dynamo-dresde.svg   <-   Dynamo Dresde
+
+== MLS ==
+inter-miami.svg   <-   Inter Miami
+lafc.svg   <-   LAFC
+la-galaxy.svg   <-   LA Galaxy
+seattle-sounders.svg   <-   Seattle Sounders
+fc-cincinnati.svg   <-   FC Cincinnati
+columbus-crew.svg   <-   Columbus Crew
+philadelphia-union.svg   <-   Philadelphia Union
+new-york-city-fc.svg   <-   New York City FC
+atlanta-united.svg   <-   Atlanta United
+orlando-city.svg   <-   Orlando City
+san-diego-fc.svg   <-   San Diego FC
+nashville-sc.svg   <-   Nashville SC
+charlotte-fc.svg   <-   Charlotte FC
+austin-fc.svg   <-   Austin FC
+portland-timbers.svg   <-   Portland Timbers
+ny-red-bulls.svg   <-   NY Red Bulls
+vancouver-whitecaps.svg   <-   Vancouver Whitecaps
+minnesota-united.svg   <-   Minnesota United
+real-salt-lake.svg   <-   Real Salt Lake
+colorado-rapids.svg   <-   Colorado Rapids
+new-england-revolution.svg   <-   New England Revolution
+houston-dynamo.svg   <-   Houston Dynamo
+sporting-kansas-city.svg   <-   Sporting Kansas City
+fc-dallas.svg   <-   FC Dallas
+chicago-fire.svg   <-   Chicago Fire
+st-louis-city.svg   <-   St. Louis City
+toronto-fc.svg   <-   Toronto FC
+cf-montreal.svg   <-   CF Montréal
+d-c-united.svg   <-   D.C. United
+san-jose-earthquakes.svg   <-   San Jose Earthquakes
+
+== Francia ==
+psg.svg   <-   PSG
+marsella.svg   <-   Marsella
+monaco.svg   <-   Mónaco
+lyon.svg   <-   Lyon
+lille.svg   <-   Lille
+
+== Portugal ==
+benfica.svg   <-   Benfica
+sporting-cp.svg   <-   Sporting CP
+oporto.svg   <-   Oporto
+braga.svg   <-   Braga
+
+== Países Bajos ==
+psv.svg   <-   PSV
+ajax.svg   <-   Ajax
+feyenoord.svg   <-   Feyenoord
+
+== Argentina ==
+river-plate.svg   <-   River Plate
+boca-juniors.svg   <-   Boca Juniors
+racing-club.svg   <-   Racing Club
+independiente.svg   <-   Independiente
+san-lorenzo.svg   <-   San Lorenzo
+estudiantes.svg   <-   Estudiantes
+rosario-central.svg   <-   Rosario Central
+newell-s.svg   <-   Newell’s
+
+== Brasil ==
+flamengo.svg   <-   Flamengo
+palmeiras.svg   <-   Palmeiras
+sao-paulo.svg   <-   São Paulo
+santos.svg   <-   Santos
+corinthians.svg   <-   Corinthians
+
+== México ==
+america.svg   <-   América
+cruz-azul.svg   <-   Cruz Azul
+monterrey.svg   <-   Monterrey
+tigres.svg   <-   Tigres
+chivas.svg   <-   Chivas
+pumas.svg   <-   Pumas
+toluca.svg   <-   Toluca
+
+== Arabia Saudí ==
+al-hilal.svg   <-   Al-Hilal
+al-nassr.svg   <-   Al-Nassr
+al-ittihad.svg   <-   Al-Ittihad
