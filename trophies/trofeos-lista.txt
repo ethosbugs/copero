@@ -1,0 +1,17 @@
+Nombres de archivo de los trofeos (carpeta trophies/).
+La extensión puede ser svg, png o webp. Si falta alguno, el juego usa su dibujo por defecto.
+Recomendado: fondo transparente y proporción casi cuadrada (256 x 256).
+
+liga.svg   <-   Liga
+copa.svg   <-   Copa
+champions.svg   <-   Champions
+libertadores.svg   <-   Libertadores
+copa-de-campeones.svg   <-   Copa de Campeones
+mundial.svg   <-   Mundial
+eurocopa.svg   <-   Eurocopa
+copa-america.svg   <-   Copa América
+copa-continental.svg   <-   Copa continental
+balon-de-oro.svg   <-   Balón de Oro
+bota-de-oro.svg   <-   Bota de Oro
+pichichi.svg   <-   Pichichi
+guante-de-oro.svg   <-   Guante de Oro
