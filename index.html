@@ -17,7 +17,7 @@ body{background:var(--bg);color:var(--tx);font:16px/1.45 var(--f);min-height:100
 body:before{content:"";position:fixed;inset:-25%;z-index:0;background:radial-gradient(40% 30% at 20% 25%,rgba(20,200,110,.55),transparent),radial-gradient(35% 30% at 85% 35%,rgba(0,120,90,.5),transparent),radial-gradient(40% 35% at 55% 88%,rgba(150,235,70,.28),transparent);filter:blur(30px);animation:deriva 20s ease-in-out infinite alternate;pointer-events:none}
 @keyframes deriva{to{transform:translate(6%,4%) rotate(8deg) scale(1.1)}}
 #pitch{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.09;pointer-events:none}
-main{position:relative;z-index:1;max-width:560px;margin:auto;padding:16px}
+main{position:relative;z-index:1;max-width:560px;margin:auto;padding:16px 16px 130px}
 nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 h1,h2,h3{font-family:var(--d);line-height:1.15;letter-spacing:-.02em}
 h1{font-size:24px;display:flex;align-items:center;gap:10px;font-weight:800}h1 img{height:40px;width:auto;max-width:200px;object-fit:contain}
@@ -25,7 +25,7 @@ h2{font-size:21px;font-weight:800;margin-bottom:12px}h2:focus{outline:none}
 h3{font-size:13px;font-weight:700;margin:18px 0 8px;color:var(--li);text-transform:uppercase;letter-spacing:.08em}
 .eb{font:700 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--li);margin-bottom:6px}
 .num,.fm b,.grid b,.rp b{font-family:var(--n);font-weight:800;font-variant-numeric:tabular-nums}
-.card,#bar,.grid div,button,input,select{background:linear-gradient(135deg,rgba(190,255,215,.18),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,5,30,.35)}
+.card,#bar,#hud,.grid div,button,input,select{background:linear-gradient(135deg,rgba(190,255,215,.18),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,5,30,.35)}
 .card{position:relative;overflow:hidden;border-radius:28px;padding:20px;margin-bottom:12px;animation:ent .6s cubic-bezier(.2,1.1,.3,1) both}
 .card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.15),transparent 32%);pointer-events:none}
 @keyframes ent{from{opacity:0;transform:translateY(26px) scale(.96)}}
@@ -86,6 +86,15 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:8px 16px 24px;po
 .pitch{position:relative;border-radius:22px;width:100%;aspect-ratio:5/6;min-height:320px;background:repeating-linear-gradient(180deg,#0f6b40 0 12.5%,#0c5c37 12.5% 25%);border:1.5px solid rgba(255,255,255,.7);overflow:hidden}
 .pitch svg{position:absolute;inset:0;width:100%;height:100%}
 .sp{position:absolute;transform:translate(-50%,-50%);padding:7px 12px;font:700 12px var(--f);background:rgba(0,40,24,.85);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.sp.on{background:#fff;color:#0b1a12;border-color:#fff}
+#hud[hidden]{display:none}
+#hud{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:calc(100% - 24px);max-width:536px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:26px}
+.hl2{min-width:0;flex:1}.hl2 small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}
+.trs{display:flex;gap:6px;align-items:center;min-height:32px;overflow-x:auto}.trs .ts{flex:none;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}#hud .ts,#hud .ts svg,#hud .ts img{width:32px;height:32px}
+.au{display:flex;align-items:center;gap:12px}.sa{position:relative;width:48px;flex:none}.sa:before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(closest-side,var(--au),transparent 72%);filter:blur(5px);animation:resp 3.2s ease-in-out infinite alternate}
+#hud .shirt{position:relative;width:48px;margin:0;animation:none}#hud .fm{width:48px;height:48px;border-radius:10px}#hud .fm b{font-size:28px}#hud .fm small{display:none}
+@keyframes resp{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
+.fg{border-radius:50%;object-fit:cover;vertical-align:middle;box-shadow:0 0 0 1px rgba(255,255,255,.3)}.pa .fl{display:grid;place-content:center}
+.sp{transition:none}.sp:active{transform:translate(-50%,-50%) scale(.95)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.conf{display:none}}
 </style>
 </head>
@@ -95,6 +104,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:8px 16px 24px;po
 <nav><h1><img id="lg" alt="Dorsal" src="logo/logo.png" style="display:none" onload="this.style.display='';this.nextSibling.hidden=true" onerror="this.remove()"><span>Dorsal</span></h1><button id="vit">Vitrina</button></nav>
 <div id="bar" hidden></div>
 <div id="app"></div>
+<div id="hud" hidden></div>
 <footer>Juego de ficción, sin vinculación con clubes, ligas ni competiciones.</footer>
 </main>
 <script>
@@ -117,8 +127,10 @@ const LIGAS={
 'Arabia Saudí':'Al-Hilal 80,Al-Nassr 78,Al-Ittihad 76'};
 const C=Object.entries(LIGAS).flatMap(([l,s])=>s.split(',').map(x=>{const i=x.lastIndexOf(' ');return{n:x.slice(0,i),r:+x.slice(i+1),l}}));
 const club=n=>C.find(c=>c.n===n);
-const NAC=[['Alemania','🇩🇪','E'],['Argentina','🇦🇷','S'],['Bélgica','🇧🇪','E'],['Brasil','🇧🇷','S'],['Camerún','🇨🇲','A'],['Canadá','🇨🇦','N'],['Chile','🇨🇱','S'],['Colombia','🇨🇴','S'],['Corea del Sur','🇰🇷','X'],['Costa de Marfil','🇨🇮','A'],['Croacia','🇭🇷','E'],['Dinamarca','🇩🇰','E'],['Ecuador','🇪🇨','S'],['Egipto','🇪🇬','A'],['España','🇪🇸','E'],['Estados Unidos','🇺🇸','N'],['Francia','🇫🇷','E'],['Ghana','🇬🇭','A'],['Inglaterra','\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}','E'],['Italia','🇮🇹','E'],['Japón','🇯🇵','X'],['Marruecos','🇲🇦','A'],['México','🇲🇽','N'],['Nigeria','🇳🇬','A'],['Países Bajos','🇳🇱','E'],['Paraguay','🇵🇾','S'],['Perú','🇵🇪','S'],['Polonia','🇵🇱','E'],['Portugal','🇵🇹','E'],['Senegal','🇸🇳','A'],['Serbia','🇷🇸','E'],['Suiza','🇨🇭','E'],['Turquía','🇹🇷','E'],['Uruguay','🇺🇾','S']];
+const NAC=[['Alemania','de','E'],['Argentina','ar','S'],['Bélgica','be','E'],['Brasil','br','S'],['Camerún','cm','A'],['Canadá','ca','N'],['Chile','cl','S'],['Colombia','co','S'],['Corea del Sur','kr','X'],['Costa de Marfil','ci','A'],['Croacia','hr','E'],['Dinamarca','dk','E'],['Ecuador','ec','S'],['Egipto','eg','A'],['España','es','E'],['Estados Unidos','us','N'],['Francia','fr','E'],['Ghana','gh','A'],['Inglaterra','gb-eng','E'],['Italia','it','E'],['Japón','jp','X'],['Marruecos','ma','A'],['México','mx','N'],['Nigeria','ng','A'],['Países Bajos','nl','E'],['Paraguay','py','S'],['Perú','pe','S'],['Polonia','pl','E'],['Portugal','pt','E'],['Senegal','sn','A'],['Serbia','rs','E'],['Suiza','ch','E'],['Turquía','tr','E'],['Uruguay','uy','S']];
 const PAIS=Object.fromEntries(NAC.map(x=>[x[0],x[2]])),FLAG=Object.fromEntries(NAC.map(x=>[x[0],x[1]]));
+// banderas: imágenes SVG cuadradas de la CDN de cdnjs (flag-icons); si no cargan, se muestra el código del país
+const flag=(n,h=16)=>{const c=FLAG[n];return c?`<img class="fg" src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/${c}.svg" width="${h}" height="${h}" alt="" loading="lazy" onerror="this.replaceWith('${c.slice(0,2).toUpperCase()}')">`:''};
 const TAL={Velocista:'Creces más rápido de joven',Líder:'Tu equipo gana más títulos',Francotirador:'Más goles',Cerebro:'Más asistencias',Roble:'Menos lesiones y retiro más tardío'};
 // [situación, [opción, prob. éxito, texto bien, media, fama, texto mal, media, fama]]
 const EV=[
@@ -146,8 +158,9 @@ let D={hist:[],tr:{}},S=null;
 try{Object.assign(D,JSON.parse(localStorage.getItem('dorsal-v1')||'{}'));S=D.S||null}catch(e){}
 const save=()=>{D.S=S;try{localStorage.setItem('dorsal-v1',JSON.stringify(D))}catch(e){}};
 let F={nom:'',num:10,pais:'España',pos:'DEL',rol:'Delantero centro',pie:'Derecho',bota:'#ffc857',tal:'Velocista'};
+const NOPOR=['El míster quiere cambiarte','Final importante, penalti'],K=(l,t,m,f,fx)=>[l,1,t,m,f,null,0,0,fx];
 const N=(t,f,...o)=>({t,...f,o});
-const EVS=[...EV.filter(e=>!e[0].startsWith('Te ofrecen salir cedido')).map(e=>({t:e[0],o:e.slice(1)})),
+const EVS=[...EV.filter(e=>!e[0].startsWith('Te ofrecen salir cedido')).map(e=>({t:e[0],o:e.slice(1),...(NOPOR.some(x=>e[0].startsWith(x))?{p:['DEF','MED','DEL']}:{})})),
 N('Un club menor te quiere cedido para que tengas minutos.',{a:[16,24]},['Aceptar la cesión al {c}',.7,'Juegas cada semana en {c} y creces',3,0,'En {c} el míster no confía en ti',-1,0,'loan'],['Pelear por tu sitio aquí',.45,'Te ganas al míster',3,2,'Te pasas el año en la grada',-2,-2]),
 N('Un grande ha preguntado por ti: {c}.',{a:[20,31],m:70},['Fichar por {c}',.6,'Te hacen un hueco en el once',2,5,'Te cuesta adaptarte al nuevo vestuario',-2,0,'up'],['Renovar donde estás',1,'Te quieren mucho aquí',0,2]),
 N('Tu club está en crisis y te traspasa al {c}.',{a:[26,38]},['Aceptar el traspaso',.6,'Lo tomas como un reto',1,2,'Echas de menos tu anterior club',-2,-1,'down'],['Plantarte y negociar',.4,'El club cede y te quedas',0,1,'Te aparcan en el banquillo',-3,-3]),
@@ -171,20 +184,69 @@ N('Un documental quiere contar tu historia.',{a:[24,38],m:72},['Aceptar',.7,'Emo
 N('Tu mejor amigo del vestuario se marcha del club.',{},['Abrirte a los demás',.7,'Te adaptas a la nueva rutina',1,0,'Te sientes solo',-2,0],['Llamarle cada día',1,'Mantenéis el vínculo',0,0]),
 N('Se acerca la lista de la selección.',{a:[19,35],m:72},['Entrenar fuerte para convencer',.55,'El seleccionador te cita',2,6,'Ni te mira',-1,-1],['Confiar en tu talento',.4,'Te llega la llamada',1,6,'No cuentas para él',0,-3]),
 N('Un médico te ofrece un suplemento sin etiquetar.',{a:[20,36]},['Probarlo',.6,'Rindes como nunca',3,0,'Saltan las alarmas en el control antidopaje',-3,-20,'dop'],['Rechazarlo',1,'No quieres arriesgar',1,2]),
+N('Tanda de penaltis en cuartos de la copa.',{p:['POR']},['Tirarte siempre al mismo lado',.4,'Paras dos y eres el héroe',2,8,'No tocas ninguno',-1,-3],['Estudiar el vídeo de cada tirador',.65,'Adivinas las intenciones',2,6,'Te engañan todos',-1,-2]),
+N('El míster quiere que juegues con los pies.',{p:['POR']},['Entrenar la salida de balón',.7,'Eres un líbero moderno',3,0,'Cometes un error grave',-3,-4],['Mantener tu estilo clásico',1,'Seguridad bajo palos',1,0]),
+N('Un joven portero llega para quitarte el puesto.',{p:['POR']},['Competir a muerte',.6,'Sacas lo mejor de ti',2,0,'Te obsesionas y fallas',-2,0],K('Ser su mentor','El vestuario te aplaude',0,5)),
+N('Córner en el minuto 93 con el partido empatado.',{p:['POR']},['Salir a por el balón',.5,'Despejas y ganas el partido',1,6,'Sales en falso y empatan',-2,-5],['Quedarte en la línea',.8,'Seguro y sin riesgos',0,0,'No llegas al remate',-1,-2]),
+N('Tu preparador propone cambiar tu técnica de caída.',{p:['POR']},['Cambiarla',.6,'Llegas a todo',3,0,'Pierdes confianza',-2,0],['Mantenerla',1,'Sin sorpresas',0,0]),
+N('Penalti en contra en el minuto 90.',{p:['POR']},['Tirarte al centro',.35,'La paras con el pie',1,8,'Te marca por el centro',-1,-4],['Tirarte a un lado',.45,'Vuelas y la sacas',2,8,'Gol por la escuadra',-1,-3]),
+N('El césped está en mal estado y el balón bota raro.',{p:['POR']},['Practicar los botes antes',.8,'Controlas todos los rebotes',1,0,'Se te escapa un balón',-2,-2],['Confiar en tu instinto',.5,'Sales ileso',2,0,'Un gol raro te cuesta caro',-2,-2]),
+N('Tus defensas no te escuchan.',{p:['POR']},['Mandar con autoridad',.7,'La zaga mejora',2,2,'Te ganas enemigos',-1,-3],['Hablar en privado',1,'Buen ambiente',1,1]),
+N('Elige tu especialidad esta temporada.',{p:['POR']},K('Paradas bajo palos','Más porterías a cero',1,0,'b:c'),K('Salidas y juego con los pies','Más asistencias desde atrás',1,0,'b:a')),
+N('Entrenas el remate de cabeza a balón parado.',{p:['DEF']},['Quedarte tras el entrenamiento',.8,'Marcas de córner',3,0,'Te lesionas el cuello',-2,0],['Descansar',1,'Llegas fresco',1,0]),
+N('El míster te pide subir al ataque.',{p:['DEF']},['Aceptar el reto',.55,'Repartes asistencias',2,3,'Te cogen a la espalda',-2,-2],['Cumplir en defensa',1,'Seguro atrás',1,0]),
+N('Una falta táctica puede evitar un contraataque.',{p:['DEF']},['Hacerla',.55,'Cortas la jugada',1,0,'Amarilla y sanción',-1,-2],['Dejar pasar',.5,'Sale bien',1,0,'Os marcan',-2,-2]),
+N('Tu pareja de centrales se lesiona.',{p:['DEF']},['Asumir el liderazgo',.65,'Mandas en la zaga',3,3,'Te supera la presión',-2,-1],['Pedir apoyo a los medios',1,'Cubrís entre todos',1,0]),
+N('Final de liga: os vale el empate.',{p:['DEF']},['Defender con todo',.7,'Aguantáis el empate',1,4,'Os marcan en el 90',-1,-4],['Salir a ganar',.45,'Gol decisivo',2,8,'Os pasan por encima',-2,-4]),
+N('El míster te propone cambiar tu rol.',{p:['DEF']},K('Jugar más arriba, de carrilero','Más asistencias y ritmo',1,0,'b:a'),K('Seguir de central','Más seguridad atrás',1,0,'b:c')),
+N('Debes frenar a un extremo muy rápido.',{p:['DEF']},['Entrenar la velocidad',.75,'Ya no te superan',3,0,'Te lesionas',-3,0],['Mejorar la anticipación',1,'Lees mejor el juego',1,0]),
+N('El míster te pide más llegada al área.',{p:['MED']},['Llegar desde segunda línea',.6,'Marcas goles de oro',2,3,'Te quedas sin energía',-2,0],['Dar equilibrio',1,'El equipo te lo agradece',1,0]),
+N('Partido atascado: ¿pase arriesgado o seguro?',{p:['MED']},['Pase entre líneas',.5,'Asistencia espectacular',1,5,'Pérdida que acaba en gol',-2,-4],['Pase seguro',1,'Controlas el partido',0,0]),
+N('Quieres mejorar el golpeo desde fuera del área.',{p:['MED']},['Practicar cada tarde',.75,'Un golazo cada mes',3,0,'Te sobrecargas',-2,0],['Confiar en tu técnica',1,'Sigues igual',0,0]),
+N('Un rival te marca al hombre en cada partido.',{p:['MED']},['Moverte por todo el campo',.6,'Descolocas su plan',2,2,'Te agotas sin balón',-2,0],['Pedir otro rol',1,'Otro compañero brilla',0,-1]),
+N('Duelo de mediocentros contra una estrella rival.',{p:['MED']},['Ir al choque',.5,'Le ganas el duelo',2,5,'Te supera una y otra vez',-2,-4],['Tapar líneas de pase',.8,'Lo anulas con inteligencia',2,0,'Te supera',-1,-1]),
+N('Elige tu perfil de mediocentro esta temporada.',{p:['MED']},K('Llegar al área','Más goles desde segunda línea',1,0,'b:g'),K('Creador de juego','Más asistencias',1,0,'b:a'),K('Escudo defensivo','Más títulos con la solidez del equipo',1,0,'b:t')),
+N('Tu entrenador quiere que organices el juego.',{p:['MED']},['Aceptar la batuta',.65,'Eres el cerebro del equipo',3,3,'La presión te bloquea',-2,-1],['Dejarlo a otro',1,'Menos presión',1,0]),
+N('Seis partidos sin marcar.',{p:['DEL']},['Hablar con el míster',.7,'Te da confianza y marcas',2,0,'Te quita de la titularidad',-2,0],['Quedarte entrenando tiros',.6,'Vuelves a marcar',3,0,'La presión te pesa',-2,-2]),
+N('Un delantero veterano te ofrece sus trucos.',{p:['DEL']},K('Escucharle','Aprendes a desmarcarte',2,0,'b:g'),K('Ir por libre','Mantienes tu estilo',1,2)),
+N('Mano a mano decisivo.',{p:['DEL']},['Definir por alto',.45,'Vaselina de campeón',1,7,'La mandas a las nubes',-1,-4],['Regatear al portero',.5,'Gol de museo',2,6,'Pierdes el balón',-1,-3]),
+N('Te quieren rotar en la copa.',{p:['DEL']},K('Aceptar el descanso','Llegas fresco a la liga',1,0,'b:s'),['Exigir jugar',.5,'Marcas un doblete',2,3,'Fallas ocasiones claras',-2,-2]),
+N('Un delantero joven te discute el puesto.',{p:['DEL']},['Competir de tú a tú',.6,'Sacas tu mejor versión',2,2,'Te lesionas por forzar',-3,0],K('Mentorizarle','Ganas respeto en el club',0,5)),
+N('Quieres rematar con las dos piernas.',{p:['DEL']},['Entrenar tu pierna mala',.8,'Rematas con las dos',3,0,'Te lesionas',-2,0],['Perfeccionar tu pierna buena',1,'Más preciso aún',1,0]),
+N('Elige tu estilo de delantero esta temporada.',{p:['DEL']},K('Rematador de área','Más goles',1,0,'b:g'),K('Asociarte con el equipo','Más asistencias',1,0,'b:a'),K('Presionar arriba','Más títulos con tu trabajo',1,0,'b:t')),
+N('Elige tu plan de entrenamiento.',{},K('Físico: menos lesiones','Llegas hecho un roble',1,0,'b:s'),K('Técnica: más asistencias','Mejoras con el balón',1,0,'b:a'),K('Remate: más goles','Horas tirando a puerta',1,0,'b:g'),K('Táctica: más títulos','Entiendes mejor el juego',1,0,'b:t')),
+N('Elige a tu mentor.',{a:[17,28]},K('Un campeón retirado','Aprendes a ganar',0,2,'b:t'),K('Un entrenador joven','Te hace crecer',2,0,'b:m'),K('Tu familia','Vuelves con ganas',1,3)),
+N('Elige tu pretemporada.',{},K('Concentración en altura','Cuerpo a prueba de lesiones',1,0,'b:s'),K('Gira por Asia','Fama y patrocinadores',0,8),K('Campus técnico','Más calidad en el pase',2,0,'b:a')),
+N('Tu club te deja elegir tu rol.',{m:72},K('Ser la estrella','Todo gira a tu alrededor',0,3,'b:g'),K('Jugador de equipo','Te quieren todos',1,2,'b:a')),
+N('Elige tu dieta esta temporada.',{},K('Estricta con nutricionista','Rindes más y te lesionas menos',1,0,'b:s'),K('Flexible y sin obsesiones','Disfrutas más y se nota en la grada',0,4)),
+N('Dos clubes te ofrecen renovar de distinta forma.',{a:[22,34],m:70},K('Contrato largo y seguro','Tranquilidad total',1,1,'b:s'),K('Contrato corto con cláusula alta','Apuestas por ti mismo',0,3,'b:t')),
+N('La afición prepara un tifo gigante en tu honor.',{m:72},['Salir a agradecérselo',.8,'Se les pone la piel de gallina',1,6,'Te emocionas y fallas el primer pase',-1,0],['Concentrarte en el partido',1,'Foco total',1,0]),
+N('Cambio de entrenador a mitad de temporada.',{},['Adaptarte rápido',.65,'El nuevo técnico cuenta contigo',2,1,'Cambia el sistema y te borra',-3,-1],['Hablar con él en privado',.8,'Os entendéis desde el primer día',1,1,'Te ve como un problema',-2,-2]),
+N('Un amigo te propone invertir en su negocio.',{m:70},['Invertir',.4,'El negocio despega',0,4,'Pierdes tiempo y dinero',-2,-2],['Rechazar',1,'Sin distracciones',1,0]),
+N('Se acerca el derbi de la temporada.',{},['Calentar el ambiente en redes',.5,'Todos hablan de ti',1,6,'Te llueven críticas',-1,-4],['Prepararlo en silencio',.8,'Llegas más centrado',2,0,'No te sale el partido',-1,0]),
+N('Te piden ser embajador de una ONG.',{m:70},['Aceptar',.9,'Ganas el cariño de todos',0,6,'Te quita tiempo de descanso',-1,2],['Declinar',1,'Sigues con tu rutina',0,-1]),
+N('Una foto tuya en una fiesta se hace viral.',{},['Pedir disculpas públicas',.7,'La gente lo olvida enseguida',0,-1,'Sigue la polémica',-1,-5],['Ignorarlo',.4,'No pasa nada',1,0,'La prensa no te perdona',-2,-6]),
+N('Un exentrenador te llama para reunirse en otro club.',{a:[22,34],m:70},['Escucharle',.6,'Te aclara un proyecto con futuro',1,3,'Era una pérdida de tiempo',-1,-1],['Quedarte tranquilo',1,'Mantienes el foco',1,0]),
+N('Te invitan a entrenar con un equipo gigante.',{a:[16,24]},['Ir a probarte',.5,'Te llevas todos los elogios',3,4,'Notas que aún no estás listo',-1,0],['Seguir en tu club',1,'Sigues creciendo con calma',1,0]),
+N('Hay un partido benéfico este fin de semana.',{},['Jugar el torneo',.7,'Te lo pasas en grande',1,5,'Te lesionas en un amistoso',-3,2],['Enviar un donativo',1,'Ayudas sin riesgos',0,2]),
+N('Te ofrecen unas botas nuevas el día del derbi.',{},['Estrenarlas',.45,'Parece que vuelas',2,2,'Te salen ampollas',-3,0],['Usar las de siempre',1,'Cero sorpresas',0,0]),
+N('El presidente quiere reunirse contigo.',{m:74},['Pedir un proyecto ganador',.55,'Te prometen refuerzos',1,4,'Se enfada con tus exigencias',-2,-4],['Escucharle sin más',1,'Reunión cordial',0,1]),
+N('Un campeón del mundo te elogia en directo.',{m:78},['Mostrar humildad',1,'Todos te adoran',1,5],['Subir la apuesta en redes',.35,'Te haces viral',0,8,'Te acusan de soberbio',-1,-6]),
 N('Un dolor persistente en el tobillo.',{},['Parar dos semanas',.9,'Vuelves a punto',1,0,'Pierdes el ritmo',-1,0],['Seguir jugando',.4,'Era una molestia pasajera',1,2,'Se convierte en lesión',-4,0])];
 const leg=()=>1-Math.exp(-(D.ts||0)/240);
 const sub=(s,t)=>s&&t?s.replace(/\{c\}/g,t.n):s;
-const nextEv=()=>{const h=S.hv||[],ok=EVS.map((e,i)=>i).filter(i=>{const e=EVS[i];return(!e.a||S.age>=e.a[0]&&S.age<=e.a[1])&&(!e.m||S.m>=e.m)&&(!e.p||e.p.includes(S.pos))&&!h.slice(-8).includes(i)}),i=ok.length?ok[R(ok.length)]:R(EVS.length);S.hv=[...h,i].slice(-12);return i};
-function pick(fx){const c=club(S.club);let L;
-if(fx==='loan')L=C.filter(x=>x.n!==S.club&&x.r<=c.r-2&&x.r>=Math.max(58,S.m-12));
-else if(fx==='up')L=C.filter(x=>x.n!==S.club&&x.r>=c.r+2&&x.r<=c.r+9);
-else if(fx==='down')L=C.filter(x=>x.n!==S.club&&x.r<=c.r-2&&x.r>=c.r-9);
+const nextEv=()=>{const h=S.hv||[],okf=(e,i)=>(!e.a||S.age>=e.a[0]&&S.age<=e.a[1])&&(!e.m||S.m>=e.m)&&(!e.p||e.p.includes(S.pos))&&!h.slice(-12).includes(i),all=EVS.map((e,i)=>i).filter(i=>okf(EVS[i],i)),ps=all.filter(i=>EVS[i].p&&EVS[i].p.length<=2),gen=all.filter(i=>!ps.includes(i)),Lx=ps.length&&Math.random()<.45?ps:gen.length?gen:all,i=Lx.length?Lx[R(Lx.length)]:R(EVS.length);S.hv=[...h,i].slice(-16);return i};
+function pick(fx){const c=club(S.club),m=S.m,near=(lo,hi)=>C.filter(x=>x.n!==S.club&&x.r>=lo&&x.r<=hi);let L;
+if(fx==='loan')L=near(Math.max(55,m-14),Math.min(c.r-1,m+1));
+else if(fx==='up')L=near(Math.max(c.r+1,m-3),m+9);
+else if(fx==='down')L=near(m-14,Math.min(c.r-1,m-1));
 else if(fx==='sau')L=C.filter(x=>x.n!==S.club&&x.l==='Arabia Saudí');
 else if(fx==='mls')L=C.filter(x=>x.n!==S.club&&x.l==='MLS');
-if(!L||!L.length)L=C.filter(x=>x.n!==S.club);return L[R(L.length)]}
+if(!L||!L.length)L=near(m-8,m+4);if(!L.length)L=near(m-14,m+8);
+if(!L.length)L=C.filter(x=>x.n!==S.club).sort((a,b)=>Math.abs(a.r-m)-Math.abs(b.r-m)).slice(0,5);return L[R(L.length)]}
 const ROL={'Portero clásico':['POR',1,1,1.05],'Portero líbero':['POR',1,1.6,.95],'Central':['DEF',1.15,.6,1.05],'Lateral derecho':['DEF',.9,1.6,.95],'Lateral izquierdo':['DEF',.9,1.6,.95],'Carrilero':['DEF',1.3,1.8,.9],'Pivote':['MED',.5,.8,1],'Mediocentro':['MED',1,1,1],'Interior':['MED',1.35,1.1,1],'Mediapunta':['MED',1.7,1.35,1],'Delantero centro':['DEL',1.15,.7,1],'Extremo':['DEL',.9,1.5,1],'Falso 9':['DEL',.95,1.35,1],'Segundo delantero':['DEL',1,1.1,1]};
 const roles=p=>Object.keys(ROL).filter(k=>ROL[k][0]===p);
-const tier=m=>m>=90?['linear-gradient(155deg,#ffe9a0,#b07cff 55%,#5b2bd6)','#fff']:m>=85?['linear-gradient(155deg,#a8f6ff,#1f9ccf)','#03222e']:m>=75?['linear-gradient(155deg,#fff2ac,#d6a21c)','#3a2900']:m>=65?['linear-gradient(155deg,#f4f7fb,#97a3b5)','#1b2431']:m>=55?['linear-gradient(155deg,#f3c894,#a8692f)','#2d1600']:['linear-gradient(155deg,#7b8494,#3b4352)','#fff'];
+const tier=m=>m>=90?['linear-gradient(155deg,#ffe9a0,#b07cff 55%,#5b2bd6)','#fff','#b07cff']:m>=85?['linear-gradient(155deg,#a8f6ff,#1f9ccf)','#03222e','#3fd0ff']:m>=75?['linear-gradient(155deg,#fff2ac,#d6a21c)','#3a2900','#ffd54a']:m>=65?['linear-gradient(155deg,#f4f7fb,#97a3b5)','#1b2431','#d5dbe6']:m>=55?['linear-gradient(155deg,#f3c894,#a8692f)','#2d1600','#d08a4a']:['linear-gradient(155deg,#7b8494,#3b4352)','#fff','#8b93a3'];
 const fm=(m,to)=>{const[a,b]=tier(m);return`<div class="fm" style="--fb:${a};--ft:${b}"><b class="num"${to!=null?` data-f="${m}" data-n="${to}"`:''}>${m}</b><small>MEDIA</small></div>`};
 const KIT={};
 `Real Madrid:fff,c9a227;Barcelona:a50044,004d98,r;Atlético de Madrid:d00027,fff,r;Athletic Club:e30613,fff,r;Villarreal:ffe667,005187;Real Betis:00954c,fff,r;Real Sociedad:0067b1,fff,r;Sevilla:fff,d8001d;Valencia:fff,111111;Celta:8ac3ee,fff;Osasuna:c8102e,0a2240;Espanyol:0072ce,fff,r;Getafe:005999,fff;Rayo Vallecano:fff,e30613,b;Deportivo:0055a4,fff,r;Racing de Santander:fff,00843d;Real Zaragoza:fff,0046ad;Sporting de Gijón:e30613,fff,r;Manchester City:6cabdd,fff;Liverpool:c8102e,f6eb61;Arsenal:ef0107,fff;Chelsea:034694,fff;Manchester United:da291c,111111;Tottenham:fff,132257;Newcastle:111111,fff,r;Aston Villa:670e36,95bfe5;West Ham:7a263a,1bb1e7;Everton:003399,fff;Inter:0068a8,111111,r;Napoli:12a0d7,fff;Juventus:fff,111111,r;Milan:fb090b,111111,r;Roma:8e1f2f,f0bc42;Atalanta:1e71b8,111111,r;Lazio:87d8f7,fff;Fiorentina:482e92,fff;Bayern de Múnich:dc052d,fff;Borussia Dortmund:fde100,111111;Bayer Leverkusen:e32221,111111;RB Leipzig:fff,dd0741;Eintracht:111111,e1000f;PSG:004170,da291c,c;Marsella:fff,2faee0;Mónaco:e51b22,fff,m;Lyon:fff,14387f;Lille:e01e13,20325f;Benfica:e83030,fff;Sporting CP:00844a,fff,a;Oporto:00428c,fff,r;Braga:d20a11,fff;PSV:ed1c24,fff,r;Ajax:fff,d2122e,c;Feyenoord:ff0000,fff,m;River Plate:fff,e30613,b;Boca Juniors:003087,fcb514,h;Racing Club:75b2dd,fff,r;Independiente:e30613,fff;San Lorenzo:002f6c,c8102e,r;Estudiantes:e30613,fff,r;Rosario Central:0033a0,ffd100,r;Newell’s:c8102e,111111,m;Flamengo:c8102e,111111,a;Palmeiras:006437,fff;São Paulo:fff,e30613,h;Santos:fff,111111;Corinthians:fff,111111;América:ffdd00,00205b;Cruz Azul:0047ab,fff;Monterrey:00205b,fff,r;Tigres:fdb913,003da5;Chivas:cd1f32,fff,r;Pumas:fff,0a2240;Toluca:d50032,fff;Inter Miami:f7b5cd,111111;LAFC:111111,c39e6d;Al-Hilal:0033a0,fff;Al-Nassr:ffd200,0033a0;Al-Ittihad:ffcd00,111111,r;Girona:c8102e,fff,r;Mallorca:e20613,111111;Alavés:0d4ea0,fff,r;Elche:fff,00794c,b;Levante:8c1b3e,0a3d7a,r;Real Oviedo:1f4a9b,fff;Málaga:005da8,fff;Granada:c8102e,fff;Las Palmas:ffd100,0033a0;Leganés:1b6ac9,fff,r;Real Valladolid:6a1b6b,fff;Almería:e30613,fff,r;Cádiz:ffd100,0033a0;Eibar:1b4fa3,8c1b3e,r;Córdoba:0b7a3b,fff;Castellón:111111,fff,r;Burgos:fff,111111;Albacete:fff,e30613;Huesca:0a3d7a,8c1b3e,r;Andorra:1b4fa3,ffd100;Mirandés:e30613,111111,r;Ceuta:fff,111111;Cultural Leonesa:fff,c8102e;Real Sociedad B:0067b1,fff,r;Brighton:0057b8,fff,r;Crystal Palace:1b458f,c4122e,r;Fulham:fff,111111;Bournemouth:e62333,111111,r;Brentford:e30613,fff,r;Nottingham Forest:dd0000,fff;Wolverhampton:fdb913,111111;Leeds:fff,1d428a;Sunderland:eb172b,fff,r;Burnley:6c1d45,99d6ea;Bolonia:1a2f48,a21c26,r;Torino:8a1538,fff;Udinese:fff,111111,r;Génova:c8102e,0a2240,m;Como:0a4da2,fff;Cagliari:a6192e,0a2240;Parma:fff,ffd100;Verona:ffd100,0a2a6a;Lecce:ffd100,c8102e,r;Sassuolo:00a650,111111,r;Cremonese:c8102e,8f8f8f,r;Pisa:111111,0a2a6a,r;Stuttgart:fff,e32219,b;Friburgo:e30613,111111;Hoffenheim:1961b5,fff;Wolfsburgo:65b32e,fff;Borussia Mönchengladbach:fff,00a650;Werder Bremen:1d9053,fff;Mainz:c3141e,fff;Unión Berlín:e30613,fff;Augsburgo:ba3733,fff,r;Colonia:fff,e30613;Hamburgo:0a4da2,fff;St. Pauli:6b3a1d,fff;Heidenheim:e30613,0a2a6a,r;Hertha:005ca9,fff,r;Schalke:004d9d,fff;Fortuna Düsseldorf:e30613,fff,r;Hannover:38761d,111111;Núremberg:8c1b3e,111111;Kaiserslautern:e30613,fff;Paderborn:0a4da2,111111,r;Darmstadt:0a4da2,fff,r;Karlsruhe:0a4da2,fff;Magdeburgo:0a4da2,fff;Greuther Fürth:1d9053,fff;Holstein Kiel:0a4da2,e30613,r;Elversberg:fff,111111;Arminia Bielefeld:0a4da2,111111,r;Brunswick:ffd100,0a4da2;Dynamo Dresde:ffd100,111111;Seattle Sounders:5d9732,0a2a6a;FC Cincinnati:f05323,0a2a6a,r;Columbus Crew:ffd100,111111;Philadelphia Union:0a2a6a,b38b5d;New York City FC:6cabdd,fff;Atlanta United:80000b,111111,r;Orlando City:5b2c83,fff;San Diego FC:1a2f48,f4a6b8;Nashville SC:ece83a,1b2a49;Charlotte FC:1a85c8,111111;Austin FC:00b140,111111;Portland Timbers:00482b,ffd100;NY Red Bulls:fff,e30613;Vancouver Whitecaps:0a2a6a,fff;Minnesota United:8cd2f4,111111;Real Salt Lake:a32035,ffd100;Colorado Rapids:862633,8cd2f4;New England Revolution:0a2a6a,e30613;Houston Dynamo:ff6b00,fff;Sporting Kansas City:93b1d7,0a2a6a;FC Dallas:bf0d3e,1a2f48,r;Chicago Fire:9a1b2f,fff;St. Louis City:e30613,0a2a6a;Toronto FC:b81137,fff;CF Montréal:0a2a6a,111111;D.C. United:111111,e30613;San Jose Earthquakes:0a4da2,111111,r;LA Galaxy:fff,0a2a6a`.split(';').forEach(x=>{const[n,v]=x.split(':'),[a,b,p]=v.split(',');KIT[n]=['#'+a,'#'+b,p||'l']});
@@ -224,10 +286,13 @@ const TR={
 'Guante de Oro':['#e8c15a','<path d="M13 43V30L5 20q2-5 8 1V8q3-4 6 0v10V5q3-4 6 0v13V7q3-4 6 0v12-7q3-3 6 0v18l-5 13z"/>']};
 const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // si existe trophies/<nombre>.svg|png|webp lo muestra; si no, se queda el dibujo por defecto
-const cup=(n,c,i=0)=>{const sl=slug(n);return`<div class="${c?'':'off'}" style="animation-delay:${i*.05}s"><span class="ts"><svg viewBox="0 0 48 52" fill="${TR[n][0]}">${TR[n][1]}<rect x="10" y="44" width="28" height="6" rx="2" fill="#51658c"/></svg><img alt="" src="trophies/${sl}.svg" data-i="0" style="display:none" onload="this.style.display='';this.previousSibling.style.display='none'" onerror="var i=+this.dataset.i+1,e=['svg','png','webp'];if(i<e.length){this.dataset.i=i;this.src='trophies/${sl}.'+e[i]}else this.remove()"></span>${n}<br><b>×${c||0}</b></div>`};
-const boot=c=>`<svg viewBox="0 0 52 48" width="48" fill="${c}"><path d="${BOTA}"/></svg>`;
+const cupIcon=n=>{const sl=slug(n);return`<span class="ts" title="${n}"><svg viewBox="0 0 48 52" fill="${TR[n][0]}">${TR[n][1]}<rect x="10" y="44" width="28" height="6" rx="2" fill="#51658c"/></svg><img alt="" src="trophies/${sl}.svg" data-i="0" style="display:none" onload="this.style.display='';this.previousSibling.style.display='none'" onerror="var i=+this.dataset.i+1,e=['svg','png','webp'];if(i<e.length){this.dataset.i=i;this.src='trophies/${sl}.'+e[i]}else this.remove()"></span>`};
+const cup=(n,c,i=0)=>`<div class="${c?'':'off'}" style="animation-delay:${i*.05}s">${cupIcon(n)}${n}<br><b>×${c||0}</b></div>`;
 const fin=()=>S.fin||(S.tal==='Roble'?40:38);
-const view=h=>{$('#app').innerHTML=h;const b=$('#bar');b.hidden=!S||!S.club;if(!b.hidden){const q=Math.max(0,fin()-S.age);b.innerHTML=`<span>${S.age} años</span><span>${q===1?'Te queda 1 temporada':`Te quedan ${q} temporadas`}</span><i><u style="width:${clamp((S.age-(S.a0||16))/(fin()-(S.a0||16))*100,0,100)}%"></u></i>`}const t=$('#app h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}scrollTo(0,0)};
+let HVA=null;
+const hud=()=>{const h=$('#hud');h.hidden=!S||!S.club;if(h.hidden)return;const mv=HVA;HVA=null;h.style.setProperty('--au',tier(mv==null?S.m:mv)[2]+'aa');const tw=S.hudT||[];
+h.innerHTML=`<div class="hl2"><small>Esta temporada</small><div class="trs">${tw.length?tw.map(n=>cupIcon(n)).join(''):'<span class="mu">Sin trofeos todavía</span>'}</div></div><div class="au"><div class="sa">${shirt(S)}</div>${mv==null?fm(S.m):fm(mv,S.m)}</div>`};
+const view=h=>{$('#app').innerHTML=h;const b=$('#bar');b.hidden=!S||!S.club;if(!b.hidden){const q=Math.max(0,fin()-S.age);b.innerHTML=`<span>${S.age} años</span><span>${q===1?'Te queda 1 temporada':`Te quedan ${q} temporadas`}</span><i><u style="width:${clamp((S.age-(S.a0||16))/(fin()-(S.a0||16))*100,0,100)}%"></u></i>`}hud();const t=$('#app h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}scrollTo(0,0)};
 const dif=d=>d>0?`<b class="up">▲ ${d}</b>`:d<0?`<b class="down">▼ ${-d}</b>`:'<b>=</b>';
 const historial=()=>S.log.length?`<div class="card"><h3 style="margin-top:0">Tu camino</h3>${S.log.slice().reverse().map(l=>{const[a,b]=kit(l.c),t=l.w||[];return`<div class="hl">${badge(l.c,30)}<div><b>${l.c}</b><br><span class="mu">${l.y}/${(l.y+1)%100}: ${l.g} goles, ${l.a} asist.${t.length?`, ${t.length} título${t.length>1?'s':''}`:''}</span></div><div>${l.m} ${dif(l.d||0)}</div></div>`}).join('')}</div>`:'';
 const SPOTS={POR:['Portero clásico',50,92],DFC:['Central',50,77],LI:['Lateral izquierdo',13,68],LD:['Lateral derecho',87,68],MCD:['Pivote',50,62],MC:['Mediocentro',50,46],MI:['Interior',13,40],MD:['Interior',87,40],MCO:['Mediapunta',50,27],EI:['Extremo',13,14],ED:['Extremo',87,14],DC:['Delantero centro',50,11]};
@@ -237,13 +302,13 @@ function paso(){const T=['Identidad','Nacionalidad','Posición'][CS];
 view(`<div class="card"><div class="dots">${[0,1,2].map(i=>`<i class="${i<=CS?'on':''}"></i>`).join('')}</div><div class="eb">Paso ${CS+1} de 3</div><h2>${T}</h2><div id="st"></div><div class="row nav2">${CS?'<button id="atr">Atrás</button>':''}<button class="pri" id="sig2">${CS<2?'Siguiente':'Empezar carrera'}</button></div></div>`);
 [paso0,paso1,paso2][CS]();
 $('#sig2').onclick=()=>{if(CS<2){CS++;paso()}else empezar()};if($('#atr'))$('#atr').onclick=()=>{CS--;paso()}}
-function paso0(){const pv=()=>shirt(F)+`<div style="text-align:center">${boot(F.bota||'#ffc857')}</div>`,PI=[['Izquierda','Zurdo'],['Derecha','Derecho'],['Ambidiestro','Ambidiestro']];
-$('#st').innerHTML=`<div id="pv">${pv()}</div><label>Apellido</label><input data-k="nom" maxlength="14" placeholder="APELLIDO" value="${esc(F.nom)}" autocomplete="off"><div class="row"><div><label>Número</label><input data-k="num" type="number" inputmode="numeric" min="1" max="99" value="${F.num}"></div><div><label>Color de botas</label><input data-k="bota" type="color" value="${F.bota||'#ffc857'}"></div></div><label>Pierna hábil</label><div class="seg" id="pie">${PI.map(x=>`<button data-v="${x[1]}" class="${F.pie===x[1]?'on':''}">${x[0]}</button>`).join('')}</div>`;
-document.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{F[e.dataset.k]=e.value;$('#pv').innerHTML=pv()});
+function paso0(){const PI=[['Izquierda','Zurdo'],['Derecha','Derecho'],['Ambidiestro','Ambidiestro']];
+$('#st').innerHTML=`<div id="pv">${shirt(F)}</div><div class="row"><div style="flex:2"><label>Apellido</label><input data-k="nom" maxlength="14" placeholder="APELLIDO" value="${esc(F.nom)}" autocomplete="off"></div><div><label>Número</label><input data-k="num" type="number" inputmode="numeric" min="1" max="99" value="${F.num}"></div></div><label>Pierna hábil</label><div class="seg" id="pie">${PI.map(x=>`<button data-v="${x[1]}" class="${F.pie===x[1]?'on':''}">${x[0]}</button>`).join('')}</div>`;
+document.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{F[e.dataset.k]=e.value;$('#pv').innerHTML=shirt(F)});
 document.querySelectorAll('#pie button').forEach(b=>b.onclick=()=>{F.pie=b.dataset.v;document.querySelectorAll('#pie button').forEach(x=>x.classList.toggle('on',x===b))})}
 function paso1(){const nf=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $('#st').innerHTML='<input id="q" type="search" placeholder="Buscar país" autocomplete="off"><div class="paises" id="pl"></div>';$('#q').value=CQ;
-const lis=()=>{$('#pl').innerHTML=NAC.filter(x=>nf(x[0]).includes(nf(CQ))).map(x=>`<button class="pa ${F.pais===x[0]?'on':''}" data-p="${x[0]}"><span class="fl">${x[1]}</span><span>${x[0]}</span>${F.pais===x[0]?'<span style="margin-left:auto">✓</span>':''}</button>`).join('');document.querySelectorAll('.pa').forEach(b=>b.onclick=()=>{F.pais=b.dataset.p;lis()})};
+const lis=()=>{$('#pl').innerHTML=NAC.filter(x=>nf(x[0]).includes(nf(CQ))).map(x=>`<button class="pa ${F.pais===x[0]?'on':''}" data-p="${x[0]}"><span class="fl">${flag(x[0],22)}</span><span>${x[0]}</span>${F.pais===x[0]?'<span style="margin-left:auto">✓</span>':''}</button>`).join('');document.querySelectorAll('.pa').forEach(b=>b.onclick=()=>{F.pais=b.dataset.p;lis()})};
 $('#q').oninput=e=>{CQ=e.target.value;lis()};lis()}
 function paso2(){
 $('#st').innerHTML=`<div class="pitch"><svg viewBox="0 0 100 120" preserveAspectRatio="none"><g fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".7"><path d="M0 60h100"/><circle cx="50" cy="60" r="11"/><rect x="26" y="0" width="48" height="18"/><rect x="38" y="0" width="24" height="7"/><path d="M38 18a12 12 0 0 0 24 0"/><rect x="26" y="102" width="48" height="18"/><rect x="38" y="113" width="24" height="7"/><path d="M38 102a12 12 0 0 1 24 0"/></g></svg><div id="sp"></div></div><label>Estilo de juego</label><div class="chips" id="es"></div><label>Talento</label><div class="chips" id="ta"></div><p class="mu" id="td"></p>`;
@@ -253,24 +318,24 @@ $('#ta').innerHTML=Object.keys(TAL).map(t=>`<button class="chip ${F.tal===t?'on'
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{F.spot=b.dataset.s;F.rol=SPOTS[F.spot][0];F.pos=ROL[F.rol][0];rd()});
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{F.rol=b.dataset.r;rd()});
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{F.tal=b.dataset.t;rd()})};rd()}
-function empezar(){F.pos=ROL[F.rol][0];D.pre={nom:F.nom,num:F.num,pais:F.pais,pos:F.pos,rol:F.rol,spot:F.spot,pie:F.pie,bota:F.bota,tal:F.tal};
-const a0=16+R(3),L=leg();S={...F,nom:F.nom.trim()||'Canterano',num:clamp(+F.num||10,1,99),a0,age:a0,fin:32+R(8)+(F.tal==='Roble'?2:0),y:2027,m:57+R(6)+Math.round(L*5),fama:5+Math.round(L*10),tr:{},pj:0,g:0,a:0,cero:0,max:0,log:[],club:null,hv:[]};
-ofertas(C.filter(c=>c.r<=77).sort(()=>Math.random()-.5).slice(0,3),'Tres canteras te quieren')}
+function empezar(){F.pos=ROL[F.rol][0];D.pre={nom:F.nom,num:F.num,pais:F.pais,pos:F.pos,rol:F.rol,spot:F.spot,pie:F.pie,tal:F.tal};
+const a0=16+R(3),L=leg();S={...F,nom:F.nom.trim()||'Canterano',num:clamp(+F.num||10,1,99),a0,age:a0,fin:32+R(8)+(F.tal==='Roble'?2:0),y:2027,m:57+R(6)+Math.round(L*4),fama:5+Math.round(L*10),tr:{},pj:0,g:0,a:0,cero:0,max:0,log:[],club:null,hv:[]};
+ofertas(C.filter(c=>c.r>=60&&c.r<=76).sort(()=>Math.random()-.5).slice(0,3),'Tres canteras te quieren')}
 const opcion=(n,extra='')=>{const c=club(n),[a,b]=kit(n);return`<button class="op club" data-c="${n}" style="--a:${a};--b:${b};--ta:${a}66">${badge(n,38)}<span class="t"><b>${n}</b><br><span class="mu">${extra}${c.l}, nivel ${c.r}</span></span>${shirt({...S,club:n})}</button>`};
 function ofertas(list,tit,stay){if(stay){S.of=list.map(x=>x.n);save()}
 view((stay&&S.club?ficha()+`<div class="card"><h3 style="margin-top:0">Tu equipo actual</h3>${opcion(S.club,'Seguir aquí. ')}</div>`:'')+`<div class="card"><h2>${tit}</h2>${list.map(c=>opcion(c.n)).join('')}${S.age>=32?'<button class="pri" id="ret">Colgar las botas</button>':''}</div>`+historial());
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.club=b.dataset.c;S.of=null;S.ev=nextEv();save();temporada()});
 if($('#ret'))$('#ret').onclick=retiro}
-const mercado=()=>C.filter(x=>x.n!==S.club&&x.r<=Math.max(70,S.m+2+S.fama/40)&&x.r>=Math.min(S.m,80)-11).sort(()=>Math.random()-.5).slice(0,3);
-const ficha=mv=>{const[a,b]=kit(S.club);return`<div class="card head club" style="--a:${a};--b:${b}">${badge(S.club,54)}<div class="inf"><h2>${esc(S.nom)}</h2><div class="mu">${S.rol||S.pos}<br>${S.club}<br>${S.pais} ${boot(S.bota||'#ffc857')}</div></div>${mv==null?fm(S.m):fm(mv,S.m)}${shirt(S)}</div>`};
+const mercado=()=>{const lo=S.m-5,hi=S.m+3+S.fama/30;let L=[];for(let i=0;i<8;i++){L=C.filter(x=>x.n!==S.club&&x.r>=lo-i*2&&x.r<=hi+i*1.5);if(L.length>=3)break}return L.sort(()=>Math.random()-.5).slice(0,3)};
+const ficha=()=>{const[a,b]=kit(S.club);return`<div class="card head club" style="--a:${a};--b:${b}">${badge(S.club,54)}<div class="inf"><h2>${esc(S.nom)}</h2><div class="mu">${S.rol||S.pos}<br>${S.club}<br>${flag(S.pais,13)} ${S.pais}</div></div></div>`};
 // probabilidad de cada título según equipo y media
-const probs=()=>{const L=leg(),r=probs0().map(x=>[x[0],Math.min(.9,x[1]*(1+L*.6))]);return['Hypermotion','2. Bundesliga'].includes(club(S.club).l)?r.slice(0,2):r};
+const probs=()=>{const L=leg(),r=probs0().map(x=>[x[0],Math.min(.9,x[1]*(1+L*.5))]);return['Hypermotion','2. Bundesliga'].includes(club(S.club).l)?r.slice(0,2):r};
 function probs0(){const c=club(S.club),top=Math.max(...C.filter(x=>x.l===c.l).map(x=>x.r)),mf=clamp(.7+(S.m-76)*.02,.4,1.15),li=S.tal==='Líder'?1.15:1;
 const pl=clamp(.27+(c.r-top)*.045,.004,.32)*mf*li;
 const[n,base]=['Argentina','Brasil'].includes(c.l)?['Libertadores',66]:['México','MLS'].includes(c.l)?['Copa de Campeones',64]:c.l==='Arabia Saudí'?['Copa continental',68]:['Champions',78];
 return[['Liga',pl],['Copa',clamp(pl*.5+.03*mf,0,.28)],[n,clamp((c.r-base)*.007,.003,.11)*mf*li]]}
-function temporada(){const e=EVS[S.ev]||EVS[0],tg=e.o.map(o=>o[8]&&CF.includes(o[8])?pick(o[8]):null),tt=tg.find(Boolean);
-view(ficha()+`<div class="card"><div class="eb">Temporada ${S.y}/${(S.y+1)%100} · ${S.age} años</div><h2>${sub(e.t,tt)}</h2>${e.o.map((x,i)=>`<button class="op" data-i="${i}"><i>${'ABC'[i]}</i><span>${tg[i]?badge(tg[i].n,20)+' ':''}${sub(x[0],tg[i])}</span></button>`).join('')}<div class="pills">${probs().map(([n,p])=>`<span>${n} <b>${Math.round(p*100)} %</b></span>`).join('')}</div></div>`+historial());
+function temporada(){S.hudT=[];const e=EVS[S.ev]||EVS[0],tg=e.o.map(o=>o[8]&&CF.includes(o[8])?pick(o[8]):null),tt=tg.find(Boolean);
+view(ficha()+`<div class="card"><div class="eb">Temporada ${S.y}/${(S.y+1)%100} · ${S.age} años</div><h2>${sub(e.t,tt)}</h2>${e.o.map((x,i)=>`<button class="op" data-i="${i}"><i>${'ABCD'[i]}</i><span>${tg[i]?badge(tg[i].n,20)+' ':''}${sub(x[0],tg[i])}</span></button>`).join('')}<div class="pills">${probs().map(([n,p])=>`<span>${n} <b>${Math.round(p*100)} %</b></span>`).join('')}</div></div>`+historial());
 document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>ruleta(e.o[b.dataset.i],tg[b.dataset.i]))}
 function ruleta(o,tg){const p=o[1];if(p>=1)return jugar(o,true,tg);
 const ok=Math.random()<p,t=ok?0:1,pc=Math.round(p*100);
@@ -281,47 +346,50 @@ $('#r'+t).classList.remove('lit');$('#r'+t).classList.add(ok?'win-g':'win-r');$(
 try{navigator.vibrate&&navigator.vibrate(ok?30:[80,50,80])}catch(e){}
 setTimeout(()=>jugar(o,ok,tg),1400)};step()}
 const CF=['loan','up','down','sau','mls'];
-function anim(){document.querySelectorAll('[data-n]').forEach(e=>{const t0=performance.now(),f=+e.dataset.f,n=+e.dataset.n,run=t=>{const k=clamp((t-t0)/1100,0,1);e.textContent=Math.round(f+(n-f)*k);const q=e.closest('.fm');if(q){const[u,w]=tier(+e.textContent);q.style.setProperty('--fb',u);q.style.setProperty('--ft',w)}if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)})}
+function anim(){document.querySelectorAll('[data-n]').forEach(e=>{const t0=performance.now(),f=+e.dataset.f,n=+e.dataset.n,run=t=>{const k=clamp((t-t0)/1100,0,1);e.textContent=Math.round(f+(n-f)*k);const q=e.closest('.fm');if(q){const[u,w,gl]=tier(+e.textContent);q.style.setProperty('--fb',u);q.style.setProperty('--ft',w);const hd=q.closest('#hud');if(hd)hd.style.setProperty('--au',gl+'aa')}if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)})}
 function castigo(txt,antes){const n=2+R(3);let m=S.m;
 for(let i=0;i<n;i++){const m0=m;m=clamp(m-3,50,97);S.log.push({y:S.y,c:'Sin equipo',m,d:m-m0,pj:0,g:0,a:0,cero:0,w:[],x:1});S.age++;S.y++}
-S.m=m;S.fama=clamp(S.fama-35,0,100);S.ev=nextEv();save();
-view(ficha(antes)+`<div class="card baja"><h2>Te pillan</h2><p>${txt}.</p><p>El castigo te aparta del fútbol <b>${n} temporadas</b>.</p><button class="pri" id="sig">Continuar</button></div>`+historial());anim();
+S.m=m;S.fama=clamp(S.fama-35,0,100);S.ev=nextEv();S.hudT=[];save();HVA=antes;
+view(ficha()+`<div class="card baja"><h2>Te pillan</h2><p>${txt}.</p><p>El castigo te aparta del fútbol <b>${n} temporadas</b>.</p><button class="pri" id="sig">Continuar</button></div>`+historial());anim();
 try{navigator.vibrate&&navigator.vibrate([80,50,80])}catch(e){}
 $('#sig').onclick=()=>{if(S.age>=fin()-1||S.m<58){S.ret='sanción';return retiro()}ofertas(mercado(),'¿Quién se atreve a ficharte?',true)}}
 function jugar(o,ok,tg){
-const fx=o[8],mv=CF.includes(fx)&&tg;if(mv){if(fx==='loan')S.base=S.club;S.club=tg.n}
+const fx=o[8],mv=CF.includes(fx)&&tg,bf=typeof fx==='string'&&fx.startsWith('b:')?fx[2]:'';if(mv){if(fx==='loan')S.base=S.club;S.club=tg.n}
 const L=leg();D.ts=(D.ts||0)+1;
 const txt=sub(ok?o[2]:o[5],tg),c=club(S.club),T=S.tal,antes=S.m,rm=ROL[S.rol]||['',1,1,1];
 if(fx==='dop'&&!ok)return castigo(txt,antes);
-let edad=S.age<=20?2+R(4)+(T==='Velocista'?1:0):S.age<=24?1+R(3):S.age<=28?R(2):S.age<=(T==='Roble'?32:30)?-R(2):-1-R(3);
-if(S.age<=26&&Math.random()<L*.5)edad++;
+const ae=(S.pos==='POR'?S.age-2:S.age)-(T==='Roble'?2:0);
+let edad=ae<=20?2+R(4)+(T==='Velocista'?1:0):ae<=24?1+R(3):ae<=28?R(2):ae<=30?-R(2):ae<=33?-1-R(2):-2-R(3);
+if(S.age<=26&&Math.random()<L*.4)edad++;
 const bruto=ok?o[3]:o[6],dec=bruto>0?Math.round(bruto/2+Math.random()*.4-.2):bruto;
-const sus=(!ok&&o[9]==='sus')||Math.random()<.03;S.fama=clamp(S.fama+(ok?o[4]:o[7])-(sus?8:0),0,100);
-const les=Math.random()<(T==='Roble'?.08:.17),grave=les&&Math.random()<(S.age>=29?.12:.05),acaba=grave&&Math.random()<.45;
+const sus=(!ok&&o[9]==='sus')||Math.random()<(bf==='s'?.01:.03);S.fama=clamp(S.fama+(ok?o[4]:o[7])-(sus?8:0),0,100);
+const les=Math.random()<(T==='Roble'?.08:.17)*(bf==='s'?.4:1),grave=les&&Math.random()<(S.age>=29?.12:.05),acaba=grave&&Math.random()<.45;
 const p=clamp(.6+(S.m+dec-c.r)*.045,.2,.95),pj=Math.round(38*p*(les?(grave?.15:.45):.8+Math.random()*.2)*(sus?.4:1));
 const q=clamp(Math.pow(Math.max(0,S.m+dec-52)/33,1.5),.1,1.35),azar=()=>.65+Math.random()*.7;
-const eg=pj*({DEL:.65,MED:.18,DEF:.06,POR:0}[S.pos])*q*rm[1]*(T==='Francotirador'?1.12:1),ea=pj*({DEL:.2,MED:.28,DEF:.08,POR:.01}[S.pos])*q*rm[2]*(T==='Cerebro'?1.18:1);
+const eg=pj*({DEL:.65,MED:.18,DEF:.06,POR:0}[S.pos])*q*rm[1]*(T==='Francotirador'?1.12:1)*(bf==='g'?1.2:1),ea=pj*({DEL:.2,MED:.28,DEF:.08,POR:.01}[S.pos])*q*rm[2]*(T==='Cerebro'?1.18:1)*(bf==='a'?1.25:1);
 const g=sus?0:Math.round(eg*azar()),a=Math.round(ea*azar()*(sus?.3:1));
-const ec=pj*clamp(.27+(c.r-80)*.008+(S.m-75)*.004,.12,.48)*rm[3],cero=S.pos==='POR'?Math.round(ec*azar()):0;
+const ec=pj*clamp(.27+(c.r-80)*.008+(S.m-75)*.004,.12,.48)*rm[3]*(bf==='c'?1.2:1),cero=S.pos==='POR'?Math.round(ec*azar()):0;
 const x=pj<10?1:S.pos==='POR'?cero/(ec||1):(g+a)/(eg+ea||1),rend=sus||grave?-2:x>1.22?2:x>1.08?1:x<.7?-2:x<.88?-1:0;
 const win=[],si=(n,pr)=>{if(Math.random()<pr)win.push(n)};
-probs().forEach(x=>si(...x));
+probs().forEach(x=>si(x[0],Math.min(.9,x[1]*(bf==='t'?1.25:1))));
 const y=S.y+1,z=PAIS[S.pais],mm=clamp((S.m-72)/20,0,1.2),sel=['España','Argentina','Francia','Brasil','Inglaterra'].includes(S.pais)?1:['Alemania','Portugal','Italia','Uruguay','Países Bajos','Bélgica','Croacia','Colombia','Marruecos'].includes(S.pais)?.6:.2;
-if(pj>10){if(y%4===2)si('Mundial',.13*mm*sel*(1+L*.5));if(y%4===0)si(z==='E'?'Eurocopa':z==='S'?'Copa América':'Copa continental',.24*mm*sel*(1+L*.5))}
+if(pj>10){if(y%4===2)si('Mundial',.13*mm*sel*(1+L*.4));if(y%4===0)si(z==='E'?'Eurocopa':z==='S'?'Copa América':'Copa continental',.24*mm*sel*(1+L*.4))}
 if(c.l==='La Liga'&&g>=24)si('Pichichi',(g-23)*.13);
 if(g>=30)si('Bota de Oro',(g-29)*.15);
 if(S.pos==='POR'&&pj>25&&S.m>=87)si('Guante de Oro',.15);
-if(pj>25&&S.m>=89)si('Balón de Oro',.02+L*.03+(S.m-89)*.015+(win.includes('Champions')?.18:0)+(win.includes('Mundial')?.25:0)+(g>=30?.12:0));
-let sube=rend+edad+dec-(grave?2:0);if(sube>0)sube=Math.round(sube*(S.m>=90?.2:S.m>=85?.45:S.m>=78?.75:1)*(1+L*.35)+Math.random()*.4-.2);
-S.m=clamp(antes+sube,50,97);const d=S.m-antes;
-win.forEach(n=>S.tr[n]=(S.tr[n]||0)+1);
+let sube=rend+edad+dec+(bf==='m'?1:0)-(grave?2:0);if(sube>0)sube=Math.round(sube*(S.m>=90?.2:S.m>=85?.45:S.m>=78?.75:1)*(1+L*.25)*(ae>=31?.35:1)+Math.random()*.4-.2);
+const tope=ae+1<=31?97:Math.max(55,97-(ae+1-31)*4);
+S.m=clamp(antes+sube,50,tope);const d=S.m-antes;
+if(pj>25&&S.m>=88)si('Balón de Oro',.04+L*.03+(S.m-88)*.02+(win.includes('Champions')?.18:0)+(win.includes('Mundial')?.25:0)+(g>=30?.12:0));
+win.forEach(n=>S.tr[n]=(S.tr[n]||0)+1);S.hudT=win;
 S.pj+=pj;S.g+=g;S.a+=a;S.cero+=cero;S.max=Math.max(S.max,S.m);S.fama=clamp(S.fama+win.length*4+(g>20?4:0),0,100);
 S.log.push({y:S.y,c:S.club,m:S.m,d,pj,g,a,cero,w:win});S.age++;S.y++;S.ev=nextEv();if(acaba)S.ret='lesión';save();
 const nota=(les?(acaba?' Una lesión gravísima pone fin a tu carrera.':grave?' Una lesión muy grave te deja casi toda la temporada fuera.':' Además, una lesión te tuvo meses fuera.'):'')+(sus?' Una sanción te dejó sin marcar esta temporada.':'');
-view(ficha(antes)+`<div class="card ${ok?'sube':'baja'}"><h2>${ok?'¡Te sale bien!':'Te sale mal'}</h2><p>${txt}.${nota}</p>${mv?`<p class="mu">${fx==='loan'?'Esta temporada, cedido en':'Nuevo club:'} ${badge(tg.n,20)} <b>${tg.n}</b></p>`:''}<p class="mu">Decisión ${sg(dec)}, goles y asistencias ${sg(rend)}, edad ${sg(edad)}</p><div class="grid">${[['Partidos',pj],['Goles',g],S.pos==='POR'?['Porterías a cero',cero]:['Asistencias',a]].map(x=>`<div><b class="num" data-n="${x[1]}" data-f="0">0</b>${x[0]}</div>`).join('')}</div>${win.length?`<h3>A la vitrina</h3><div class="trof">${win.map((n,i)=>cup(n,1,i+4)).join('')}</div>`:''}<button class="pri" id="sig">${acaba?'Despedirte del fútbol':'Continuar'}</button></div>`+historial());
+HVA=antes;
+view(ficha()+`<div class="card ${ok?'sube':'baja'}"><h2>${o[1]>=1?'Decisión tomada':ok?'¡Te sale bien!':'Te sale mal'}</h2><p>${txt}.${nota}</p>${mv?`<p class="mu">${fx==='loan'?'Esta temporada, cedido en':'Nuevo club:'} ${badge(tg.n,20)} <b>${tg.n}</b></p>`:''}<p class="mu">Decisión ${sg(dec)}, goles y asistencias ${sg(rend)}, edad ${sg(edad)}</p><div class="grid">${[['Partidos',pj],['Goles',g],S.pos==='POR'?['Porterías a cero',cero]:['Asistencias',a]].map(x=>`<div><b class="num" data-n="${x[1]}" data-f="0">0</b>${x[0]}</div>`).join('')}</div><button class="pri" id="sig">${acaba?'Despedirte del fútbol':'Continuar'}</button></div>`+historial());
 anim();try{navigator.vibrate&&navigator.vibrate(ok?30:[60,40,60])}catch(e){}
 lluvia(ok?'▲':'▼',ok?'#52e0b4':'#ff6b6b',18);
-if(win.length)lluvia('',S.bota||'#ffc857',70);
+if(win.length)lluvia('','#ffc857',70);
 $('#sig').onclick=()=>{if(S.base){S.club=S.base;S.base=null;save()}if(S.ret||S.age>=fin()||(S.age>30&&S.m<60))return retiro();ofertas(mercado(),'Ofertas de fichaje',true)}}
 const sg=n=>n>0?'+'+n:n;
 function lluvia(s,col,n){for(let i=0;i<n;i++){const d=document.createElement('i');d.className='conf'+(s?' fl'+(s==='▲'?' sub':''):'');d.textContent=s;d.style.cssText=`left:${R(96)}vw;${s?'color':'background'}:${col};animation-delay:${Math.random()*.8}s`;document.body.append(d);setTimeout(()=>d.remove(),3600)}}
@@ -346,10 +414,10 @@ function vitrina(){
 const j=S||D.last,H=D.hist,all=S?[...H,{...S,n:suma(S.tr)}]:H;
 const rec=(t,k)=>{const b=all.reduce((m,x)=>!m||x[k]>m[k]?x:m,null);return`<div><b class="num">${b?b[k]:0}</b>${t}<br>${b?esc(b.nom):''}</div>`};
 const clubs=j?[...new Set(j.log.filter(l=>!l.x).map(l=>l.c))]:[];
-view((j?`<div class="card"><div class="head vh">${shirt(j)}<div class="inf"><h2>${esc(j.nom)}</h2><p class="rg">${j.rango||'En activo'}</p><p class="mu">${j.rol||j.pos} · ${j.pais}</p></div></div><div class="grid" style="margin-top:16px">${[['Partidos',j.pj],['Goles',j.g],j.pos==='POR'?['Porterías a cero',j.cero]:['Asistencias',j.a],['Media máxima',j.max||j.m],['Títulos',suma(j.tr)],['Temporadas',j.log.length]].map(x=>`<div><b class="num">${x[1]}</b>${x[0]}</div>`).join('')}</div><div class="trof mini">${Object.keys(TR).map((k,i)=>cup(k,j.tr[k],i)).join('')}</div><p class="mu">${clubs.join(' · ')}</p>${j.motivo?`<p class="mu">${j.motivo}</p>`:''}</div>`:'<div class="card"><h2>Vitrina vacía</h2><p class="mu">Empieza una carrera para llenarla.</p></div>')+
+view((j?`<div class="card"><div class="head vh">${shirt(j)}<div class="inf"><h2>${esc(j.nom)}</h2><p class="rg">${j.rango||'En activo'}</p><p class="mu">${j.rol||j.pos} · ${flag(j.pais,13)} ${j.pais}</p></div></div><div class="grid" style="margin-top:16px">${[['Partidos',j.pj],['Goles',j.g],j.pos==='POR'?['Porterías a cero',j.cero]:['Asistencias',j.a],['Media máxima',j.max||j.m],['Títulos',suma(j.tr)],['Temporadas',j.log.length]].map(x=>`<div><b class="num">${x[1]}</b>${x[0]}</div>`).join('')}</div><div class="trof mini">${Object.keys(TR).map((k,i)=>cup(k,j.tr[k],i)).join('')}</div><p class="mu">${clubs.join(' · ')}</p>${j.motivo?`<p class="mu">${j.motivo}</p>`:''}</div>`:'<div class="card"><h2>Vitrina vacía</h2><p class="mu">Empieza una carrera para llenarla.</p></div>')+
 (H.length?`<details class="card"><summary>Récords y salón de la fama</summary><div class="grid" style="margin-top:12px">${rec('Goles','g')+rec('Partidos','pj')+rec('Asistencias','a')+rec('Porterías a cero','cero')+rec('Media máxima','max')+rec('Títulos','n')}</div><div class="scroll"><table>${H.slice().reverse().map(h=>`<tr><td><b>${esc(h.nom)}</b><td>${h.rango}<td>${h.g} goles<td>${h.n} títulos`).join('')}</table></div></details>`:'')+
 `${j?'<button class="pri" id="img">Compartir imagen de mi vitrina</button>':''}<details class="card"><summary>Copia de seguridad</summary><p class="mu">Copia el código para guardar tu progreso o pégalo para recuperarlo en otro móvil.</p><textarea id="cod" aria-label="Código de copia"></textarea><div class="row"><button id="exp">Generar código</button><button id="imp">Importar</button></div></details><button class="pri" id="vol">${S?'Volver al juego':'Nueva carrera'}</button>`);
-$('#bar').hidden=true;
+$('#bar').hidden=true;$('#hud').hidden=true;
 $('#vol').onclick=()=>S?inicio():crear();
 if($('#img'))$('#img').onclick=()=>compartir(j);
 $('#exp').onclick=()=>{try{$('#cod').value=btoa(unescape(encodeURIComponent(JSON.stringify(D))))}catch(e){}};
